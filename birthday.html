@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #fff;
+      margin-bottom: 20px;
+      font-weight: normal;
+    }
+
+    .photo {
+      width: 220px;
+      height: 220px;
+      margin: 20px auto;
+      border-radius: 50%;
+      background: url('your-image.jpg') center/cover no-repeat;
+      border: 6px solid #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .message {
+      color: #fff;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin: 20px 0;
+    }
+
+    button {
+      background: #ff4b6e;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff1e56;
+      transform: scale(1.05);
+    }
+
+    iframe {
+      margin-top: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .hearts span {
+      position: absolute;
+      color: #fff;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🎂 Happy Birthday My Love 🎂</h1>
+    <h2>To the most beautiful girl in my life 💕</h2>
+
+    <div class="photo"></div>
+
+    <p class="message">
+      On your special day, I just want you to know how much you mean to me. 💖<br>
+      Your smile lights up my world, and your love makes my life complete. 🌸<br>
+      May all your dreams come true today and always. I love you endlessly 😘
+    </p>
+
+    <button onclick="playSong()">▶ Play Our Song</button>
+
+    <div id="song" style="display:none;">
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1" 
+        title="Birthday Song" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    function playSong() {
+      document.getElementById('song').style.display = 'block';
+    }
+
+    // floating hearts
+    const hearts = document.getElementById('hearts');
+    setInterval(() => {
+      const heart = document.createElement('span');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      hearts.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 400);
+  </script>
+
+</body>
+</html>
